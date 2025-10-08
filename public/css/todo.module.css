@@ -1,0 +1,106 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  background: #121212;
+  min-height: 100vh;
+  color: #eee;
+  font-family: "Inter", sans-serif;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container {
+  background: #121212;
+  min-height: 100vh;
+  color: #eee;
+  font-family: "Inter", sans-serif;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+.inputGroup input {
+  flex: 1;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 8px;
+  background: #1f1f1f;
+  color: #fff;
+}
+.inputGroup button {
+  padding: 0.7rem 1.2rem;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+.inputGroup button:hover {
+  background: #1d4ed8;
+}
+
+.list {
+  margin-top: 1rem;
+  width: 100%;
+  max-width: 400px;
+  list-style: none;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e1e1e;
+  margin-bottom: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+}
+.item button {
+  background: none;
+  border: none;
+  color: #f87171;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.filterBar {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.filterBar button {
+  background: #1e1e1e;
+  color: #ccc;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.filterBar button.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+/*# sourceMappingURL=todo.module.css.map */

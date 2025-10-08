@@ -10,9 +10,9 @@ export default function TodoItem({
     openUpdateComponent
 }: {
     todo: Todo;
-    toggleDone: (id: number) => void;
-    removeTodo: (id: number) => void;
-    openUpdateComponent: (id: number) => void;
+    toggleDone: (id: string) => void;
+    removeTodo: (id: string) => void;
+    openUpdateComponent: (id: string) => void;
 }) {
     const now = new Date();
     const isFail: boolean =

@@ -5,7 +5,7 @@ import styles from "@/styles/todo.module.scss";
 
 interface EditTodoProps {
     todo: Todo;
-    onSave: (id: number, newText: string, newDeadline: string) => void;
+    onSave: (id: string, newText: string, newDeadline: string) => void;
     onCancel: () => void;
 }
 

@@ -7,7 +7,7 @@ import styles from "@/styles/todo.module.scss";
 import EditTodo from "./EditTodo";
 
 export interface Todo {
-    id: number;
+    id: string;
     text: string;
     done: boolean;
     deadline: string;
@@ -16,55 +16,55 @@ export interface Todo {
 export default function TodoList() {
     const fakeData: Todo[] = [
         {
-            id: 1,
+            id: "1",
             text: "học Supabase",
             done: false,
             deadline: "2025-10-07T12:00"
         },
         {
-            id: 2,
+            id: "2",
             text: "hoàn thành giao diện Todo App",
             done: true,
             deadline: "2025-10-07T01:00"
         },
         {
-            id: 3,
+            id: "3",
             text: "học ts",
             done: false,
             deadline: "2025-10-12T11:00"
         },
         {
-            id: 4,
+            id: "4",
             text: "học NextJs",
             done: false,
             deadline: "2025-10-11T05:00"
         },
         {
-            id: 5,
+            id: "5",
             text: "học spring boot",
             done: false,
             deadline: "2025-10-13T05:00"
         },
         {
-            id: 6,
+            id: "6",
             text: "Học toán rời rạc",
             done: false,
             deadline: "2025-09-11T11:00"
         },
         {
-            id: 7,
+            id: "7",
             text: "chơi game",
             done: false,
             deadline: "2025-10-09T16:00"
         }
     ];
-    const [todos, setTodos] = useState<Todo[]>(fakeData);
+    const [todos, setTodos] = useState<Todo[]>([]);
     const [filter, setFilter] = useState("today");
     const [todoUpdateData, setTodoUpdateData] = useState<Todo | null>(null);
 
     const addTodo = (text: string, deadline: string) => {
         const newTodo: Todo = {
-            id: Date.now(),
+            id: Date.now().toString(),
             text,
             done: false,
             deadline
@@ -73,24 +73,24 @@ export default function TodoList() {
         setTodos([newTodo, ...todos]);
     };
 
-    const toggleDone = (id: number) => {
+    const toggleDone = (id: string) => {
         setTodos(todos.map(todo =>
             todo.id === id ? { ...todo, done: !todo.done } : todo
         ));
     };
 
-    const removeTodo = (id: number) => {
+    const removeTodo = (id: string) => {
         setTodos(todos.filter(todo => todo.id !== id));
     };
 
-    const updateTodo = (id: number, newText: string, newDeadline: string) => {
+    const updateTodo = (id: string, newText: string, newDeadline: string) => {
         setTodos(todos.map(todo =>
             todo.id === id ? { ...todo, text: newText, deadline: newDeadline } : todo
         ));
         setTodoUpdateData(null);
     };
 
-    const openUpdateComponent = (id: number) => {
+    const openUpdateComponent = (id: string) => {
         const todo = todos.find(t => t.id === id);
         setTodoUpdateData(todo ? todo : null);
     }

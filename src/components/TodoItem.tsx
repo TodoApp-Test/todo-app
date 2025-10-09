@@ -10,7 +10,7 @@ export default function TodoItem({
     openUpdateComponent
 }: {
     todo: Todo;
-    toggleDone: (id: string) => void;
+    toggleDone: (id: string, handle: boolean) => void;
     removeTodo: (id: string) => void;
     openUpdateComponent: (id: string) => void;
 }) {
@@ -37,7 +37,7 @@ export default function TodoItem({
                 }}
             >
                 <span
-                    onClick={() => toggleDone(todo.id)}
+                    onClick={() => toggleDone(todo.id, !todo.done)}
                     style={{
                         textDecoration: todo.done ? "line-through" : "none",
                         cursor: "pointer",
@@ -47,7 +47,7 @@ export default function TodoItem({
                 {todo.deadline && (
                     <div 
                         style={{ cursor: "pointer", color: isFail ? "#f55" : "#aaa" }} 
-                        onClick={() => toggleDone(todo.id)}
+                        onClick={() => toggleDone(todo.id, !todo.done)}
                     >
                         Hạn: {formatDateTime(todo.deadline)}
                     </div>

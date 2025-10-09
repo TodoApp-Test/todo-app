@@ -26,3 +26,9 @@ export function formatDate(dateString?:string) {
 
     return `${year}-${month}-${day}`;
 }
+
+export function formatDeadline(deadline: string) {
+  const date = new Date(deadline);
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16); // "2025-10-09T14:00"
+}

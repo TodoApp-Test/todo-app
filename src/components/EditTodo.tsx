@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Todo } from "./TodoList";
 import styles from "@/styles/todo.module.scss";
+import { formatDeadline } from "@/utils/formatDate";
 
 interface EditTodoProps {
     todo: Todo;
@@ -31,7 +32,7 @@ export default function EditTodo({ todo, onSave, onCancel }: EditTodoProps) {
                     />
                     <input
                         type="datetime-local"
-                        value={deadline}
+                        value={formatDeadline(deadline)}
                         onChange={(e) => setDeadline(e.target.value)}
                     />
                 </div>

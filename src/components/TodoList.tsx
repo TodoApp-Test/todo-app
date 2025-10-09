@@ -124,7 +124,7 @@ export default function TodoList() {
         })
     };
 
-    const updateTodo = (id: string, newText: string, newDeadline: string) => {
+    const updateTodo = (todoId: string, newText: string, newDeadline: string) => {
         const updateRequest: TodoUpdateRequest = {
             text: newText,
             deadline: newDeadline
@@ -132,7 +132,7 @@ export default function TodoList() {
 
         const token = sessionStorage.getItem("token");
 
-        axios.post("/api/tasks/update", {
+        axios.post(`/api/tasks/update/${todoId}`, {
             updateRequest
         }, {
             headers: {
@@ -141,6 +141,11 @@ export default function TodoList() {
         }).then((response) => {
             console.log(response);
             toast.success(response?.data?.message);
+            setTodos(todos.map(todo => {
+                if (response.data.task[0].id === todo.id) 
+                    return response.data.task[0]; 
+            }));
+            cancelEdit();
         }).catch((error) => {
             toast.error(error?.response?.data?.error || "lỗi update bài viết");
         })

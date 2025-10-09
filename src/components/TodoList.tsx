@@ -105,7 +105,23 @@ export default function TodoList() {
     };
 
     const removeTodo = (id: string) => {
-        // setTodos(todos.filter(todo => todo.id !== id));
+        const token = sessionStorage.getItem("token");
+        if (!token) {
+            router.push("/auth/SignIn");
+            return;
+        }
+
+        axios.delete(`/api/tasks/delete/${id}`,{
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }).then((response) => {
+            console.log(response);
+            toast.success(response?.data?.message);
+            setTodos(todos.filter(todo => todo.id != id));
+        }).catch((error) => {
+            toast.error(error?.response?.data?.error || "lỗi k xoá được todo");
+        })
     };
 
     const updateTodo = (id: string, newText: string, newDeadline: string) => {
@@ -125,15 +141,14 @@ export default function TodoList() {
         }).then((response) => {
             console.log(response);
             toast.success(response?.data?.message);
-            // setTodos(response.data.task[0]);
         }).catch((error) => {
             toast.error(error?.response?.data?.error || "lỗi update bài viết");
         })
     };
 
     const openUpdateComponent = (id: string) => {
-        // const todo = todos.find(t => t.id === id);
-        // setTodoUpdateData(todo ? todo : null);
+        const todo = todos.find(t => t.id === id);
+        setTodoUpdateData(todo ? todo : null);
     }
 
     const cancelEdit = () => {

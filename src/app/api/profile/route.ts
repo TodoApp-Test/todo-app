@@ -17,7 +17,7 @@ export async function GET(request: Request) {
         const { data: userProfile, error } = await supabase
             .from("users")
             .select("id, username")
-            .eq("id", (payload as any).id)
+            .eq("id", (payload as any).user_id)
             .single();
 
         if (error || !userProfile) {

@@ -14,7 +14,7 @@ function SignUp() {
     const router = useRouter();
 
     const handleRegister = async () => {
-        if (username.length < 8) {
+        if (username.trim().length < 8) {
             toast.error("username phải có 8 kí tự");
             return;
         }
@@ -28,8 +28,8 @@ function SignUp() {
         }
 
         await axios.post("/api/auth/register", {
-            username,
-            password
+            username: username.trim(),
+            password: password.trim()
         },{
             headers: { 
                 'Content-Type': 'application/json' 

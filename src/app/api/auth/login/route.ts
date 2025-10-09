@@ -26,7 +26,7 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: "mật khẩu k đúng" }, { status: 400 });
 
         const token = jwt.sign({ 
-            id: user.id,
+            user_id: user.id,
             username: user.username
         }, SECRET_KEY!, { "expiresIn": '1d' })
 

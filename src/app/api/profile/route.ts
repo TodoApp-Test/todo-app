@@ -21,7 +21,7 @@ export async function GET(request: Request) {
             .single();
 
         if (error || !userProfile) {
-        return NextResponse.json({ error: "Người dùng không tồn tại" }, { status: 404 });
+            return NextResponse.json({ error: "Người dùng không tồn tại" }, { status: 404 });
         }
 
         return NextResponse.json({ userProfile });

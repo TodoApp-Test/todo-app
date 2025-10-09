@@ -15,10 +15,8 @@ export default function TodoItem({
     openUpdateComponent: (id: string) => void;
 }) {
     const now = new Date();
-    const isFail: boolean =
-        todo.deadline !== undefined && 
-        formatDateTime(String(now)) > formatDateTime(todo.deadline) && 
-        !todo.done;
+    const isFail: boolean = !!todo.deadline && !todo.done && 
+        formatDateTime(String(now)) > formatDateTime(todo.deadline);
 
     return (
         <li

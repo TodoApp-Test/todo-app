@@ -15,9 +15,6 @@ export async function GET(request: Request) {
         const payload = jwt.verify(token, SECRET_KEY!);
         const userId = (payload as any).user_id;
 
-        const now = new Date();
-        const today = new Date(now.setHours(0, 0, 0, 0));
-
         const { data: tasks, error } = await supabase
             .from("tasks")
             .select("*")

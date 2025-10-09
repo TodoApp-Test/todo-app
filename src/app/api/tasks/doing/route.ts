@@ -16,14 +16,14 @@ export async function GET(request: Request) {
         const userId = (payload as any).user_id;
 
         const now = new Date();
-        const today = new Date(now.setHours(0, 0, 0, 0));
+    
 
         const { data: tasks, error } = await supabase
             .from("tasks")
             .select("*")
             .eq("user_id", userId)
             .eq("done", false)
-            .gt("deadline", today.toISOString());
+            .gt("deadline", now.toISOString());
 
         if (error) 
             return NextResponse.json({ error: error.message }, { status: 500 });

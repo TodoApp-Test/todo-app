@@ -8,6 +8,7 @@ import EditTodo from "./EditTodo";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import { toVietnamTime } from "@/utils/formatDate";
 
 export interface Todo {
     id: string;
@@ -144,6 +145,7 @@ export default function TodoList() {
             setTodos(todos.map(todo => {
                 if (response.data.task[0].id === todo.id) 
                     return response.data.task[0]; 
+                return todo;
             }));
             cancelEdit();
         }).catch((error) => {

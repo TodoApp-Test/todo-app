@@ -27,8 +27,25 @@ export function formatDate(dateString?:string) {
     return `${year}-${month}-${day}`;
 }
 
-export function formatDeadline(deadline: string) {
-  const date = new Date(deadline);
-  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return local.toISOString().slice(0, 16); // "2025-10-09T14:00"
+export function formatDeadline(value?: string | null): string {
+    if (!value) 
+      return "";
+    
+    const date = new Date(value);
+    if (isNaN(date.getTime())) 
+      return "";
+
+    const yyyy = String(date.getFullYear()).padStart(4, "0");
+    const mm = String(date.getMonth() + 1).padStart(2, "0");
+    const dd = String(date.getDate()).padStart(2, "0");
+    const hh = String(date.getHours()).padStart(2, "0");
+    const min = String(date.getMinutes()).padStart(2, "0");
+    
+    return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+}
+
+export function toVietnamTime(dateInput: string | Date): Date {
+  const date = new Date(dateInput);
+
+  return new Date(date.getTime() + 7 * 60 * 60 * 1000);
 }

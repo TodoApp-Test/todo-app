@@ -19,6 +19,7 @@ export async function POST(request: Request) {
  
         const { text, deadline } = body.newTodo;
         
+        const isoDeadline = deadline ? new Date(deadline).toISOString() : null;
         if (!text)
             return NextResponse.json({ error: "Thiếu nội dung task" }, { status: 400 });
 
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
             .from("tasks")
             .insert([{ 
                 text: text,
-                deadline: deadline,
+                deadline: isoDeadline,
                 done: false,
                 user_id: userId
              }]).select();
